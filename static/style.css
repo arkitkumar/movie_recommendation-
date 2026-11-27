@@ -1,0 +1,197 @@
+
+/* GLOBAL */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: #000;
+    color: #fff;
+    text-align: center;
+    padding: 20px;
+    margin: 0;
+}
+
+/* HEADINGS */
+h1 {
+    color: #ffd700;
+    text-shadow: 0 0 15px #ffd700, 0 0 30px #ffea00;
+    margin-bottom: 25px;
+    font-size: 40px;
+}
+
+h2 {
+    margin-bottom: 20px;
+    color: #fff;
+}
+
+/* INPUT */
+input {
+    padding: 12px;
+    width: min(350px, 90%);
+    border-radius: 10px;
+    border: 2px solid #ffd700;
+    background: #111;
+    color: white;
+    outline: none;
+}
+
+input:focus {
+    box-shadow: 0 0 12px #ffd700;
+}
+
+/* BUTTON */
+button {
+    padding: 12px 25px;
+    border-radius: 10px;
+    background: #ffd700;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #ffea00;
+    transform: scale(1.05);
+    box-shadow: 0 0 20px #ffd700;
+}
+
+/* CATEGORY CHIPS */
+.chips {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 20px auto;
+}
+
+.chip {
+    padding: 10px 18px;
+    border-radius: 20px;
+    border: 1px solid #ffd700;
+    background: transparent;
+    color: #ffd700;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.chip:hover,
+.chip.active {
+    background: #ffd700;
+    color: black;
+}
+
+/* SECTIONS */
+.section {
+    margin-top: 50px;
+}
+
+/* MOVIE GRID */
+.movies {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 200px));
+    justify-content: center;
+    gap: 25px;
+    padding: 20px;
+}
+
+/* MOVIE CARD */
+.card {
+    background: #111;
+    padding: 12px;
+    border-radius: 15px;
+    width: 100%;
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid #222;
+    text-align: left;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 0 20px #ffd700;
+}
+
+.top {
+    border: 2px solid #ffd700;
+    box-shadow: 0 0 10px #ffd700;
+}
+
+/* POSTERS */
+.poster,
+.no-poster {
+    width: 100%;
+    aspect-ratio: 2 / 3;
+    object-fit: cover;
+    border-radius: 10px;
+    display: block;
+    background: #222;
+}
+
+.no-poster {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #aaa;
+    text-align: center;
+    font-size: 13px;
+}
+
+.card h3 {
+    color: #fff;
+    font-size: 15px;
+    line-height: 1.4;
+    min-height: 42px;
+}
+
+/* BADGES AND RATINGS */
+.badge {
+    color: #ffd700;
+    font-size: 13px;
+    margin-top: 8px;
+}
+
+.rating {
+    margin-top: 10px;
+    color: #ffea00;
+}
+
+/* ERRORS */
+.error {
+    color: #ff5555;
+    margin-top: 10px;
+}
+
+/* TMDB CREDIT */
+.tmdb-credit {
+    margin-top: 60px;
+    padding: 20px;
+    border-top: 1px solid #333;
+    color: #aaa;
+    font-size: 13px;
+}
+
+.tmdb-credit img {
+    width: 90px;
+    margin-top: 10px;
+}
+
+/* MOBILE */
+@media (max-width: 600px) {
+    body {
+        padding: 10px;
+    }
+
+    h1 {
+        font-size: 30px;
+    }
+
+    .movies {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+        padding: 10px;
+    }
+}

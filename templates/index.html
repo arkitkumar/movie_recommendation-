@@ -1,0 +1,257 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RecoFlix 🎬</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        .chips {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 15px;
+        }
+
+        .chip {
+            padding: 10px 18px;
+            margin: 6px;
+            border-radius: 20px;
+            border: 1px solid #ffd700;
+            background: transparent;
+            color: #ffd700;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .chip:hover, .chip.active {
+            background: #ffd700;
+            color: black;
+        }
+
+        .chip.active {
+            box-shadow: 0 0 10px #ffd700;
+        }
+
+        .poster {
+            width: 100%;
+            aspect-ratio: 2 / 3;
+            object-fit: cover;
+            border-radius: 10px;
+            background: #222;
+            display: block;
+        }
+
+        .no-poster {
+            width: 100%;
+            aspect-ratio: 2 / 3;
+            background: #222;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #aaa;
+        }
+
+        .card h3 {
+            min-height: 45px;
+        }
+
+        .tmdb-credit {
+            margin-top: 60px;
+            padding: 20px;
+            border-top: 1px solid #333;
+            color: #aaa;
+            font-size: 13px;
+        }
+
+        .tmdb-credit img {
+            width: 90px;
+            margin-top: 10px;
+        }
+    </style>
+
+    <script>
+        let selected = [];
+
+        function toggleChip(element, value) {
+            if (selected.includes(value)) {
+                selected = selected.filter(v => v !== value);
+                element.classList.remove("active");
+            } else if (selected.length < 3) {
+                selected.push(value);
+                element.classList.add("active");
+            } else {
+                alert("Select only 3 categories!");
+            }
+
+            document.getElementById("genre1").value = selected[0] || "";
+            document.getElementById("genre2").value = selected[1] || "";
+            document.getElementById("genre3").value = selected[2] || "";
+        }
+    </script>
+</head>
+
+<body>
+
+<h1>RecoFlix 🎬</h1>
+
+{% if error %}
+    <p class="error">{{ error }}</p>
+{% endif %}
+
+<!-- CATEGORY SECTION -->
+<form action="/suggest" method="post">
+    <h2>🎭 Select up to 3 Categories</h2>
+
+    <div class="chips">
+        <div class="chip" onclick="toggleChip(this,'Action')">Action</div>
+        <div class="chip" onclick="toggleChip(this,'Comedy')">Comedy</div>
+        <div class="chip" onclick="toggleChip(this,'Drama')">Drama</div>
+        <div class="chip" onclick="toggleChip(this,'Horror')">Horror</div>
+        <div class="chip" onclick="toggleChip(this,'Thriller')">Thriller</div>
+        <div class="chip" onclick="toggleChip(this,'Romance')">Romance</div>
+        <div class="chip" onclick="toggleChip(this,'Crime')">Crime</div>
+        <div class="chip" onclick="toggleChip(this,'Adventure')">Adventure</div>
+        <div class="chip" onclick="toggleChip(this,'Sci-Fi')">Sci-Fi</div>
+        <div class="chip" onclick="toggleChip(this,'Fantasy')">Fantasy</div>
+        <div class="chip" onclick="toggleChip(this,'Mystery')">Mystery</div>
+        <div class="chip" onclick="toggleChip(this,'Animation')">Animation</div>
+    </div>
+
+    <input type="hidden" name="genre1" id="genre1">
+    <input type="hidden" name="genre2" id="genre2">
+    <input type="hidden" name="genre3" id="genre3">
+
+    <br>
+    <button type="submit">🎯 Suggest Movies</button>
+</form>
+
+<hr style="margin:40px; border-color:#333;">
+
+<!-- MOVIE SEARCH -->
+<form action="/recommend" method="post">
+    <input type="text" name="movie" placeholder="Search movie..." required>
+    <button type="submit">Search</button>
+</form>
+
+<!-- REUSABLE MOVIE CARD STRUCTURE -->
+
+{% if selected %}
+<div class="section">
+    <h2>🎯 Your Selected Movie</h2>
+
+    <div class="movies">
+        <div class="card top">
+            {% if selected.poster %}
+                <img class="poster"
+                     src="{{ selected.poster }}"
+                     alt="{{ selected.title }} poster"
+                     loading="lazy">
+            {% else %}
+                <div class="no-poster">Poster unavailable</div>
+            {% endif %}
+
+            <h3>{{ selected.title }}</h3>
+            <div class="rating">⭐ {{ selected.rating }}</div>
+
+            {% if selected.rating >= 7 %}
+                <div class="badge">🔥 Must Watch</div>
+            {% else %}
+                <div class="badge">👍 Decent</div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endif %}
+
+<!-- CATEGORY TOP PICKS -->
+{% if top5 %}
+<div class="section">
+    <h2>🔥 Top Picks</h2>
+
+    <div class="movies">
+        {% for movie in top5 %}
+        <div class="card top">
+            {% if movie.poster %}
+                <img class="poster"
+                     src="{{ movie.poster }}"
+                     alt="{{ movie.title }} poster"
+                     loading="lazy">
+            {% else %}
+                <div class="no-poster">Poster unavailable</div>
+            {% endif %}
+
+            <div class="badge">🔥 Must Watch</div>
+            <h3>{{ movie.title }}</h3>
+            <div class="rating">⭐ {{ movie.rating }}</div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endif %}
+
+<!-- CATEGORY RECOMMENDATIONS -->
+{% if others %}
+<div class="section">
+    <h2>🎬 Recommended</h2>
+
+    <div class="movies">
+        {% for movie in others %}
+        <div class="card">
+            {% if movie.poster %}
+                <img class="poster"
+                     src="{{ movie.poster }}"
+                     alt="{{ movie.title }} poster"
+                     loading="lazy">
+            {% else %}
+                <div class="no-poster">Poster unavailable</div>
+            {% endif %}
+
+            <h3>{{ movie.title }}</h3>
+            <div class="rating">⭐ {{ movie.rating }}</div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endif %}
+
+<!-- SEARCH RECOMMENDATIONS -->
+{% if top3 %}
+<div class="section">
+    <h2>🔍 Must Watch (Search)</h2>
+
+    <div class="movies">
+        {% for movie in top3 %}
+        <div class="card top">
+            {% if movie.poster %}
+                <img class="poster"
+                     src="{{ movie.poster }}"
+                     alt="{{ movie.title }} poster"
+                     loading="lazy">
+            {% else %}
+                <div class="no-poster">Poster unavailable</div>
+            {% endif %}
+
+            <div class="badge">🔥 Must Watch</div>
+            <h3>{{ movie.title }}</h3>
+            <div class="rating">⭐ {{ movie.rating }}</div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endif %}
+
+<!-- TMDB ATTRIBUTION -->
+<footer class="tmdb-credit">
+    <p>This product uses the TMDB API but is not endorsed or certified by TMDB.</p>
+    <a href="https://www.themoviedb.org/" target="_blank" rel="noopener noreferrer">
+        <img src="https://www.themoviedb.org/assets/2/v4/logos/208x226-powered-by-square-green.png"
+             alt="Powered by TMDB">
+    </a>
+</footer>
+
+</body>
+</html>
